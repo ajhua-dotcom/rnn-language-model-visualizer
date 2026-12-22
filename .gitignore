@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.vercel/
+.env*
+.DS_Store
+
+# Private: kept off GitHub. Still uploaded to Vercel by the `vercel` command,
+# because it reads .vercelignore, not this file.
+backend/model.py
+backend/network.py
+backend/model/

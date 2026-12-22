@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RNN language model</title>
+  <meta name="description" content="Prompt a small recurrent neural network and inspect how it picks each token.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="visually-hidden">RNN language model</h1>
+
+  <form id="form" class="controls" novalidate>
+    <div>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="4" maxlength="1000" spellcheck="false">Once upon a time there was</textarea>
+      <div class="examples" role="group" aria-label="Example prompts">
+        <button type="button">The dragon was sad because</button>
+        <button type="button">Tim found a red ball in the park.</button>
+        <button type="button">One day, a little bird</button>
+      </div>
+    </div>
+
+    <div class="control">
+      <label for="temperature">Temperature <output id="temperature-value" for="temperature"></output></label>
+      <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.3" aria-describedby="temperature-hint">
+      <p id="temperature-hint" class="hint"></p>
+    </div>
+    <div class="control">
+      <label for="penalty">Repetition penalty <output id="penalty-value" for="penalty"></output></label>
+      <input id="penalty" type="range" min="1" max="1.5" step="0.1" value="1.2" aria-describedby="penalty-hint">
+      <p id="penalty-hint" class="hint"></p>
+    </div>
+    <div class="control">
+      <label for="length">Max tokens <output id="length-value" for="length"></output></label>
+      <input id="length" type="range" min="32" max="256" step="32" value="128">
+    </div>
+
+    <div>
+      <button id="submit" type="submit">Generate</button>
+      <p id="error" class="error" role="alert"></p>
+    </div>
+
+    <dl id="specs" class="specs"></dl>
+  </form>
+
+  <main>
+    <figure class="network">
+      <div class="canvas-scroll">
+        <canvas id="network" role="img" aria-label="Network diagram: token embedding and previous hidden state feed the hidden layer, then the RNN output, attention, and next-token probabilities."></canvas>
+      </div>
+      <figcaption>
+        <span id="network-caption">Generate some text to see the activations.</span>
+        <span class="legend"><i class="positive"></i>Positive <i class="negative"></i>Negative</span>
+      </figcaption>
+    </figure>
+
+    <section class="output" aria-labelledby="output-heading">
+      <h2 id="output-heading">Output</h2>
+      <p id="output-hint" class="hint">Generated tokens will appear here.</p>
+      <p id="tokens" class="tokens"></p>
+    </section>
+  </main>
+
+  <div id="options" class="options" role="tooltip" hidden></div>
+  <p id="status" class="visually-hidden" role="status"></p>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
